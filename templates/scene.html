@@ -2,557 +2,590 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>Minimal Brand Intro — Data-Driven Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap');
   :root {
-    --accent: #C63B50;
-    --accent-rgb: 198, 59, 80;
-    --dark-bg: #070507;
-    --light-bg: #F7F6F2;
-    --peach: #EBD8D2;
-    --stage-w: 1280px;
-    --stage-h: 720px;
+    --dark-bg: #0F090E;
+    --cream-bg: #EFEBE1;
+    --ink: #100B0D;
+    --highlight-box: #C4C0B8;
+    --tag-text: #DCD7D3;
+    --accent: #E05A36;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    width: var(--stage-w); height: var(--stage-h); overflow: hidden;
-    font-family: 'Cairo', 'Inter', 'Segoe UI', Tahoma, sans-serif;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
     background: var(--dark-bg);
+    font-family: 'Cairo', 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
   }
-  #stage { position: relative; width: var(--stage-w); height: var(--stage-h); overflow: hidden; }
-  .ltr { direction: ltr; unicode-bidi: embed; font-family: 'Inter', 'Segoe UI', sans-serif; }
-  .mono { direction: ltr; unicode-bidi: embed; font-family: 'JetBrains Mono', Consolas, monospace; }
+  html[dir="ltr"] body {
+    font-family: 'Inter', 'Cairo', sans-serif;
+  }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
 
-  .wa-bg {
-    background-color: #0B141A;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.065' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M25 45c0-11 9-20 20-20s20 9 20 20v12h-7V45a13 13 0 0 0-26 0v12h-7V45z'/%3E%3Crect x='22' y='52' width='8' height='14' rx='3'/%3E%3Crect x='60' y='52' width='8' height='14' rx='3'/%3E%3Cpath d='M120 24l14 14-26 26-14-14zM134 38l8-4-4 8'/%3E%3Ccircle cx='195' cy='45' r='16'/%3E%3Cpath d='M186 24l9 6 9-6'/%3E%3Crect x='30' y='110' width='34' height='24' rx='3'/%3E%3Cline x1='38' y1='110' x2='38' y2='134'/%3E%3Cline x1='56' y1='110' x2='56' y2='134'/%3E%3Cpath d='M110 120l26-12-10 26-5-10z'/%3E%3Cpath d='M180 110h28v24h-28zM184 110v-8h6v8M198 110v-8h6v8'/%3E%3Cpath d='M28 190c8-16 28-16 36 0H28zM46 178v-14l14 7-14 7'/%3E%3Ccircle cx='125' cy='190' r='17'/%3E%3Cpath d='M125 178l6 12-6 12-6-12z'/%3E%3Cpath d='M185 202c0-10 8-18 18-18s18 8 18 18'/%3E%3Ccircle cx='203' cy='175' r='6'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 240px 240px;
+  .grid-dark {
+    background-color: var(--dark-bg);
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.032) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.032) 1px, transparent 1px);
+    background-size: 135px 135px;
+    background-position: center center;
   }
-  .wa-out {
-    background: #005C4B; color: #E9EDEF; border-radius: 12px 0 12px 12px;
-    padding: 12px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-    max-width: 460px; position: relative;
+  .grid-cream {
+    background-color: var(--cream-bg);
+    background-image:
+      linear-gradient(to right, rgba(16,11,13,0.048) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16,11,13,0.048) 1px, transparent 1px);
+    background-size: 135px 135px;
+    background-position: center center;
   }
-  [dir="ltr"] .wa-out { border-radius: 0 12px 12px 12px; }
-  .wa-out::before {
-    content: ""; position: absolute; top: 0; right: -9px;
-    border-width: 0 0 12px 10px; border-style: solid;
-    border-color: transparent transparent transparent #005C4B;
+  .crosshairs { position: absolute; inset: 0; }
+
+  .center-box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  [dir="ltr"] .wa-out::before {
-    right: auto; left: -9px;
-    border-width: 0 10px 12px 0;
-    border-color: transparent #005C4B transparent transparent;
+  .hello-text { font-size: 146px; font-weight: 800; line-height: 1.15; }
+  .highlight-box { background: var(--highlight-box); padding: 4px 28px 18px 28px; border-radius: 2px; }
+  .cursor-bar { display: inline-block; width: 3.5px; height: 1.05em; background: var(--ink); margin-inline-start: 4px; vertical-align: middle; }
+  .micro-icon { display: inline-flex; align-items: center; justify-content: center; margin-inline-start: 12px; transform-origin: center center; }
+  .latin { font-family: 'Inter', 'Cairo', sans-serif; font-weight: 700; direction: ltr; unicode-bidi: isolate; letter-spacing: -0.02em; }
+
+  #sil-img { position: absolute; left: 50%; bottom: 0; transform-origin: bottom center; display: block; user-select: none; }
+
+  #s05-layer { background: var(--dark-bg); }
+  .eye-hairline { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(239, 235, 225, 0.16); }
+  #eye-pill {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    background: var(--cream-bg); border-radius: 9999px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
   }
-  .wa-in {
-    background: #2B3035; color: #F3F4F6; border-radius: 0 12px 12px 12px;
-    padding: 12px 16px; box-shadow: 0 3px 10px rgba(0,0,0,0.45);
-    max-width: 500px; position: relative;
+  #eye-pupil {
+    position: absolute; width: 310px; height: 310px; border-radius: 50%;
+    background: radial-gradient(circle at 36% 32%, #2B262B 0%, #0E090D 42%, #070407 100%);
+    box-shadow: inset 0 0 24px rgba(0,0,0,0.85);
   }
-  [dir="ltr"] .wa-in { border-radius: 12px 0 12px 12px; }
-  .wa-in::before {
-    content: ""; position: absolute; top: 0; left: -9px;
-    border-width: 0 10px 12px 0; border-style: solid;
-    border-color: transparent #2B3035 transparent transparent;
+  #eye-specular {
+    position: absolute; left: 62px; top: 46px; width: 68px; height: 44px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 75%);
+    transform: rotate(-28deg);
   }
-  [dir="ltr"] .wa-in::before {
-    left: auto; right: -9px;
-    border-width: 0 0 12px 10px;
-    border-color: transparent transparent transparent #2B3035;
+
+  .role-anchor { position: relative; display: inline-block; padding-bottom: 10px; }
+  .wavy-svg { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 12px; overflow: visible; }
+
+  #s07-layer { background: #FAF9F8; }
+  #portrait-img {
+    position: absolute; left: 50%; top: 50%; width: 1080px; height: 1920px;
+    object-fit: cover; object-position: center 22%; transform: translate(-50%, -50%);
   }
-  .wa-time { font-size: 11px; color: rgba(233,237,239,0.68); margin-top: 4px; text-align: left; direction: ltr; }
-  [dir="ltr"] .wa-time { text-align: right; }
-  .wa-preview {
-    background: rgba(0,0,0,0.28); border-right: 4px solid var(--accent);
-    border-radius: 8px; padding: 10px 12px; margin-bottom: 6px;
+  .portrait-top-bar { position: absolute; left: 0; right: 0; top: 0; height: 110px; background: linear-gradient(to bottom, rgba(20,16,20,0.22) 0%, rgba(20,16,20,0) 100%); }
+  .portrait-vignette {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 980px;
+    background: linear-gradient(to bottom, rgba(15,9,14,0) 0%, rgba(15,9,14,0.38) 28%, rgba(15,9,14,0.86) 56%, rgba(15,9,14,0.98) 80%, var(--dark-bg) 100%);
   }
-  [dir="ltr"] .wa-preview { border-right: none; border-left: 4px solid var(--accent); }
-  .cream-bg {
-    background: var(--light-bg);
-    background-image: radial-gradient(circle at 20% 20%, rgba(235,216,210,0.75) 0%, transparent 45%),
-                      radial-gradient(circle at 80% 80%, rgba(235,216,210,0.70) 0%, transparent 45%);
+  .skills-row {
+    position: absolute; left: 50%; top: 78.6%; transform: translate(-50%, -50%);
+    display: flex; flex-direction: row; align-items: center; justify-content: center;
+    gap: 28px; white-space: nowrap; font-size: 27px; font-weight: 600; color: var(--tag-text);
   }
-  .dark-glow {
-    background: var(--dark-bg);
-    background-image: radial-gradient(circle at 50% 45%, rgba(var(--accent-rgb), 0.22) 0%, transparent 62%);
+
+  #outro-name {
+    position: absolute; left: 50%; top: 48.5%; transform: translate(-50%, -50%);
+    font-size: 104px; font-weight: 800; color: #FFFFFF; white-space: nowrap;
   }
-  .card-shadow { box-shadow: 0 20px 50px rgba(0,0,0,0.12), 0 4px 14px rgba(0,0,0,0.06); }
-  .cursor {
-    position: absolute; width: 24px; height: 24px; pointer-events: none; z-index: 99;
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35));
+  #outro-badge {
+    position: absolute; left: 50%; top: 56.5%; transform: translate(-50%, -50%);
+    display: flex; flex-direction: row; direction: ltr; align-items: center; gap: 14px;
   }
-  .hl-target {
-    background: rgba(var(--accent-rgb), 0.34);
-    border: 1.5px solid rgba(var(--accent-rgb), 0.9);
-    box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.85);
-    border-radius: 6px; padding: 2px 8px; color: #FFFFFF !important;
+  .badge-icon-box {
+    width: 58px; height: 58px; border-radius: 14px;
+    background: linear-gradient(145deg, #FFFFFF 0%, #EFEBE1 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.45);
   }
+  .badge-text { display: flex; flex-direction: column; line-height: 1.08; font-family: 'Inter', sans-serif; }
+  .badge-title { font-size: 28px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.02em; }
+  .badge-sub { font-size: 16px; font-weight: 400; color: #C9C3BE; letter-spacing: 0.02em; }
+  #outro-custom-logo { max-height: 68px; max-width: 280px; object-fit: contain; display: none; }
 </style>
 </head>
 <body>
-<div id="stage"></div>
+<div id="stage">
+  <div id="s01-layer" class="layer grid-dark" style="display:none;">
+    <svg class="crosshairs" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <g stroke="rgba(255,255,255,0.12)" stroke-width="1.5">
+        <path d="M270 682 v16 M262 690 h16 M810 682 v16 M802 690 h16 M270 1222 v16 M262 1230 h16 M810 1222 v16 M802 1230 h16"/>
+      </g>
+    </svg>
+    <div id="s01-text" class="center-box hello-text" style="color:#FFFFFF;"></div>
+  </div>
 
-<script>
-function hexToRgb(hex) {
-  const h = (hex || "#C63B50").replace("#", "");
-  const n = parseInt(h.length === 3 ? h.split("").map(c => c+c).join("") : h, 16);
-  return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
-}
-function clamp(v, a=0, b=1) { return Math.max(a, Math.min(b, v)); }
-function easeOut(t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); }
-function easeInOut(t) { t = clamp(t); return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; }
-function lerp(a, b, t) { return a + (b - a) * clamp(t); }
-function escHtml(s) {
-  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-}
-function getProjImg(idx, localF) {
-  const A = window.__ASSETS__ || {};
-  const list = A.projects || [];
-  const item = list[idx % Math.max(1, list.length)];
-  if (!item) return "";
-  if (Array.isArray(item)) return item[localF % item.length];
-  return item;
-}
+  <div id="s02-layer" class="layer grid-cream" style="display:none;">
+    <svg class="crosshairs" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <g stroke="rgba(16,11,13,0.18)" stroke-width="1.5">
+        <path d="M270 682 v16 M262 690 h16 M810 682 v16 M802 690 h16 M270 1222 v16 M262 1230 h16 M810 1222 v16 M802 1230 h16"/>
+      </g>
+    </svg>
+    <div id="s02-wrap" class="center-box" style="color:var(--ink);">
+      <span id="s02-text" class="hello-text"></span>
+      <span id="s02-cursor" class="cursor-bar" style="display:none; height:128px;"></span>
+      <span id="s02-hand" class="micro-icon" style="display:none; align-self:flex-start; margin-top:26px;">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/>
+          <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/>
+          <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+          <path d="M2.5 7.5c.6-1.2 1.5-2.1 2.7-2.7"/>
+        </svg>
+      </span>
+    </div>
+  </div>
 
-const CURSOR_SVG = `<svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l16 10-7 2-3 7z" fill="#FFFFFF" stroke="#111" stroke-width="1.6"/></svg>`;
+  <div id="s03-layer" class="layer" style="background:var(--cream-bg); display:none;">
+    <img id="sil-img" alt="silhouette" />
+    <div id="s03-ana" class="center-box" style="top:37%; font-size:112px; font-weight:800; color:#FFFFFF; display:none;"></div>
+    <div id="s04-type" class="center-box" style="top:42.5%; font-size:66px; font-weight:700; color:var(--ink); display:none;">
+      <span id="s04-w1"></span><span id="s04-w2"></span><span id="s04-cur" class="cursor-bar" style="height:64px; display:none;"></span>
+    </div>
+    <div id="s04-dot-wrap" class="center-box" style="top:42.5%; display:none;">
+      <svg width="72" height="72" viewBox="0 0 72 72">
+        <circle id="s04-ring" cx="36" cy="36" r="24" fill="none" stroke="var(--ink)" stroke-width="2.2" opacity="0" />
+        <circle id="s04-dot" cx="36" cy="36" r="10" fill="var(--ink)" />
+      </svg>
+    </div>
+  </div>
 
-window.initScene = function(cfg, assets) {
-  window.__CONFIG__ = cfg;
-  window.__ASSETS__ = assets;
-  const isVert = cfg.aspect_ratio === "9:16";
-  const isRtl = cfg.language !== "en";
-  document.documentElement.dir = isRtl ? "rtl" : "ltr";
-  document.documentElement.lang = isRtl ? "ar" : "en";
-  const r = document.documentElement.style;
-  r.setProperty("--stage-w", isVert ? "720px" : "1280px");
-  r.setProperty("--stage-h", isVert ? "1280px" : "720px");
-  const acc = (cfg.theme && cfg.theme.accent_color) || "#C63B50";
-  r.setProperty("--accent", acc);
-  r.setProperty("--accent-rgb", hexToRgb(acc));
-  if (cfg.theme && cfg.theme.dark_bg) r.setProperty("--dark-bg", cfg.theme.dark_bg);
-  if (cfg.theme && cfg.theme.light_bg) r.setProperty("--light-bg", cfg.theme.light_bg);
-};
+  <div id="s05-layer" class="layer" style="display:none;">
+    <div id="s05-hairline" class="eye-hairline"></div>
+    <div id="eye-pill">
+      <svg id="eye-rings" width="840" height="420" viewBox="0 0 840 420" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);">
+        <circle cx="420" cy="210" r="196" fill="none" stroke="rgba(16,11,13,0.18)" stroke-width="1.6" />
+        <circle cx="420" cy="210" r="268" fill="none" stroke="rgba(16,11,13,0.09)" stroke-width="1.2" />
+        <circle cx="420" cy="210" r="340" fill="none" stroke="rgba(16,11,13,0.06)" stroke-width="1.2" />
+        <line x1="0" y1="210" x2="840" y2="210" stroke="rgba(16,11,13,0.08)" stroke-width="1" />
+        <circle id="orbit-dot" cx="616" cy="210" r="6.5" fill="var(--ink)" />
+      </svg>
+      <div id="eye-pupil">
+        <div id="eye-specular"></div>
+        <svg width="310" height="310" viewBox="0 0 310 310" style="position:absolute; inset:0;">
+          <ellipse cx="155" cy="155" rx="132" ry="52" fill="none" stroke="rgba(239,235,225,0.22)" stroke-width="1.4" transform="rotate(-14 155 155)" />
+        </svg>
+      </div>
+    </div>
+    <div id="s05-word" class="center-box" style="font-size:70px; font-weight:800; color:#FFFFFF; display:none;"></div>
+  </div>
 
-window.renderFrame = function(f) {
-  const cfg = window.__CONFIG__;
-  const A = window.__ASSETS__ || {};
-  const stage = document.getElementById("stage");
-  const isVert = cfg.aspect_ratio === "9:16";
-  const W = isVert ? 720 : 1280;
-  const H = isVert ? 1280 : 720;
-  const acc = (cfg.theme && cfg.theme.accent_color) || "#C63B50";
-  const isStyle1 = cfg.style === "style-1";
+  <div id="s06-layer" class="layer" style="background:var(--cream-bg); display:none;">
+    <div id="s06-line" class="center-box" style="top:50%; font-size:56px; font-weight:800; color:var(--ink); gap:14px;">
+      <span id="s06-anchor" class="role-anchor">
+        <span id="s06-anchor-text"></span>
+        <svg id="s06-wave" class="wavy-svg" viewBox="0 0 120 12" preserveAspectRatio="none" style="display:none;">
+          <path d="M2 6 Q 8 1, 14 6 T 26 6 T 38 6 T 50 6 T 62 6 T 74 6 T 86 6 T 98 6 T 110 6 T 118 6" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span id="s06-spec"></span>
+      <span id="s06-icon" class="micro-icon" style="display:none; align-self:flex-start; margin-top:-6px;"></span>
+    </div>
+    <div id="s06-seed" class="center-box" style="top:46.2%; display:none;">
+      <div style="width:10px; height:10px; border-radius:50%; background:var(--ink);"></div>
+    </div>
+  </div>
 
-  // SHOT 1-3: WhatsApp (f000 - f379)
-  if (f < 380) {
-    const wa = cfg.whatsapp;
-    const isRtl = cfg.language !== "en";
-    const sMult = isVert ? 0.85 : 1.0;
-    let camScale = 2.0 * sMult, camX = isVert ? -260 : -780, camY = isVert ? 240 : 420, blur = 0;
+  <div id="s07-layer" class="layer" style="display:none;">
+    <img id="portrait-img" alt="Portrait" />
+    <div class="portrait-top-bar"></div>
+    <div class="portrait-vignette"></div>
+    <div id="s07-tags" class="skills-row">
+      <span id="tag-1" style="opacity:0;"></span>
+      <span id="tag-2" style="opacity:0;"></span>
+      <span id="tag-3" style="opacity:0;"></span>
+      <span id="tag-4" style="opacity:0;"></span>
+    </div>
+  </div>
 
-    if (f < 20) {
-      camScale = 2.0 * sMult; camX = isVert ? -260 : -780; camY = isVert ? 240 : 420;
-    } else if (f < 44) {
-      const t = easeOut((f - 20) / 8);
-      camScale = lerp(2.0, 1.72, t) * sMult;
-      camX = lerp(isVert ? -260 : -780, isVert ? -200 : -610, t);
-      camY = lerp(isVert ? 240 : 420, isVert ? 160 : 290, t);
-    } else if (f < 66) {
-      const t = easeOut((f - 44) / 8);
-      camScale = lerp(1.72, 1.42, t) * sMult;
-      camX = lerp(isVert ? -200 : -610, isVert ? -120 : -440, t);
-      camY = lerp(isVert ? 160 : 290, isVert ? 80 : 140, t);
-    } else if (f < 91) {
-      const t = easeOut((f - 66) / 8);
-      camScale = lerp(1.42, 1.28, t) * sMult;
-      camX = lerp(isVert ? -120 : -440, isVert ? -90 : -370, t);
-      camY = lerp(isVert ? 80 : 140, isVert ? 40 : 65, t);
-    } else if (f < 97) {
-      const t = easeInOut((f - 91) / 6);
-      camScale = lerp(1.28 * sMult, isVert ? 0.96 : 0.90, t);
-      camX = lerp(isVert ? -90 : -370, 0, t);
-      camY = lerp(isVert ? 40 : 65, 0, t);
-      blur = Math.sin(t * Math.PI) * 5;
-    } else if (f < 268) {
-      camScale = isVert ? 0.96 : 0.90; camX = 0; camY = 0;
-    } else if (f < 274) {
-      const t = easeOut((f - 268) / 5);
-      camScale = lerp(isVert ? 0.96 : 0.90, isVert ? 1.32 : 1.68, t);
-      camX = lerp(0, isVert ? 120 : 565, t);
-      camY = lerp(0, isVert ? -240 : -315, t);
-      blur = Math.sin(t * Math.PI) * 9;
-    } else {
-      camScale = isVert ? 1.32 : 1.68;
-      camX = isVert ? 120 : 565;
-      camY = isVert ? -240 : -315;
-      if (f === 379) blur = 4;
-    }
-    if (!isRtl) camX = -camX;
+  <div id="morph-name" class="center-box" style="display:none; font-weight:800; color:var(--ink); z-index:40;"></div>
+  <div id="dip-black" class="layer" style="background:var(--dark-bg); opacity:0; z-index:50; display:none;"></div>
 
-    const b1 = easeOut((f - 2) / 6);
-    const b2 = easeOut((f - 20) / 6);
-    const b3 = easeOut((f - 44) / 7);
-    const b4 = easeOut((f - 66) / 6);
-    const typing = f >= 104 && f < 186;
-    const in1 = f >= 186 ? easeOut((f - 186) / 6) : 0;
-    const in2 = f >= 270 ? easeOut((f - 270) / 6) : 0;
-
-    stage.innerHTML = `
-      <div class="wa-bg" style="width:100%;height:100%;position:relative;overflow:hidden;">
-        <div style="width:100%;height:100%;transform:translate(${camX}px,${camY}px) scale(${camScale});transform-origin:center center;filter:blur(${blur}px);display:flex;flex-direction:column;justify-content:center;padding:${isVert ? '40px 36px' : '36px 96px'};gap:14px;">
-          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px;">
-            <div class="wa-out" style="opacity:${b1};transform:translateY(${lerp(20,0,b1)}px);font-size:22px;font-weight:700;">
-              ${wa.out_1}
-              <div class="wa-time">12:00 pm ✓✓</div>
-            </div>
-            <div class="wa-out" style="opacity:${b2};transform:translateY(${lerp(20,0,b2)}px);font-size:21px;font-weight:600;">
-              ${wa.out_2}
-              <div class="wa-time">12:00 pm ✓✓</div>
-            </div>
-            <div class="wa-out" style="opacity:${b3};transform:scale(${lerp(0.92,1,b3)});width:${isVert ? '330px' : '390px'};">
-              <div class="wa-preview">
-                <div class="ltr" style="font-weight:800;font-size:15px;color:#fff;">${escHtml(wa.preview_title)}</div>
-                <div class="ltr" style="font-size:12px;color:#ccc;margin-top:2px;">${escHtml(wa.preview_subtitle)}</div>
-                <div class="ltr" style="font-size:11px;color:#53bdeb;margin-top:4px;">${escHtml(wa.preview_url)}</div>
-              </div>
-              <div class="ltr" style="font-size:13px;color:#53bdeb;word-break:break-all;">${escHtml(wa.out_3_url)}</div>
-              <div class="wa-time">12:00 pm ✓✓</div>
-            </div>
-            <div class="wa-out" style="opacity:${b4};transform:translateY(${lerp(20,0,b4)}px);font-size:21px;font-weight:600;">
-              ${wa.out_4}
-              <div class="wa-time">12:00 pm ✓✓</div>
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px;margin-top:14px;">
-            ${typing ? `<div class="wa-in" style="font-size:22px;letter-spacing:4px;padding:10px 20px;">•••</div>` : ""}
-            ${f >= 186 ? `<div class="wa-in" style="opacity:${in1};transform:scale(${lerp(0.92,1,in1)});font-size:22px;font-weight:700;">${wa.in_1}<div class="wa-time">12:10 pm ✓✓</div></div>` : ""}
-            ${f >= 270 ? `<div class="wa-in" style="opacity:${in2};transform:translateY(${lerp(20,0,in2)}px);font-size:23px;font-weight:800;line-height:1.35;">${wa.in_2}<div class="wa-time">12:10 pm ✓✓</div></div>` : ""}
-          </div>
-        </div>
-      </div>`;
-    return;
-  }
-
-  // SHOT 4: Cream Hero Title + 5 Floating Icons (f380 - f438)
-  if (f < 439) {
-    const h = cfg.hero;
-    const t = easeOut((f - 380) / 8);
-    const drift = Math.sin((f - 380) * 0.12) * 8;
-    const icons = h.icons || ["⚡", "🚀", "💻", "🎯", "🔥"];
-    const pos = isVert
-      ? ["top:160px;left:60px;", "top:190px;right:60px;", "bottom:210px;left:70px;", "bottom:150px;left:50%;margin-left:-34px;", "bottom:220px;right:70px;"]
-      : ["top:110px;left:220px;", "top:140px;right:210px;", "bottom:130px;left:260px;", "bottom:110px;left:50%;margin-left:-34px;", "bottom:140px;right:250px;"];
-    const bgs = [acc, "#1F1D20", "#fff", "var(--peach)", "#fff"];
-    const cols = ["#fff", "#fff", "#1F1D20", "#1F1D20", acc];
-    stage.innerHTML = `
-      <div class="cream-bg" style="width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:0 32px;">
-        <div style="opacity:${t};transform:scale(${lerp(1.12,1,t)});filter:blur(${lerp(4,0,t)}px);">
-          <div style="font-size:${isVert ? 28 : 32}px;font-weight:600;color:#555;margin-bottom:6px;">${h.line_top}</div>
-          <div class="ltr" style="font-size:${isVert ? 68 : 84}px;font-weight:900;color:#1F1D20;letter-spacing:-2px;line-height:1;">${h.line_main}</div>
-          <div style="font-size:${isVert ? 28 : 34}px;font-weight:700;color:${acc};margin-top:10px;">${h.line_bottom}</div>
-        </div>
-        ${icons.slice(0, 5).map((ic, idx) => `<div class="card-shadow" style="position:absolute;${pos[idx]}width:66px;height:66px;border-radius:18px;background:${bgs[idx]};color:${cols[idx]};display:flex;align-items:center;justify-content:center;font-size:30px;transform:translateY(${(idx%2===0?drift:-drift)}px);">${ic}</div>`).join("")}
-      </div>`;
-    return;
-  }
-
-  // SHOT 5: Dark Search Card Demo (f439 - f506)
-  if (f < 507) {
-    const s = cfg.search_demo;
-    const enter = easeOut((f - 439) / 7);
-    const push = lerp(1.0, 1.12, (f - 439) / 67);
-    const fullText = s.typed_query || "";
-    const typedLen = f >= 461 ? Math.floor(lerp(0, fullText.length, (f - 461) / 18)) : 0;
-    const typed = fullText.slice(0, typedLen);
-    const clicked = f >= 494;
-    const isRtl = cfg.language !== "en";
-    const curX = f < 460 ? lerp(W*0.7, W*0.5, easeOut((f-445)/15)) : lerp(W*0.5, isRtl ? W*0.25 : W*0.75, easeInOut((f-480)/13));
-    const curY = f < 460 ? lerp(H*0.7, H*0.5, easeOut((f-445)/15)) : lerp(H*0.5, H*0.5, easeInOut((f-480)/13));
-
-    stage.innerHTML = `
-      <div class="dark-glow" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;padding:24px;">
-        <div style="width:${isVert ? '640px' : '820px'};background:#141316;border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:${isVert ? '32px' : '42px'};transform:scale(${lerp(0.9,1,enter)*push});box-shadow:0 30px 70px rgba(0,0,0,0.6);">
-          <div style="font-size:${isVert ? 26 : 32}px;font-weight:800;color:#fff;margin-bottom:8px;">${s.title}</div>
-          <div style="font-size:${isVert ? 15 : 16}px;color:#9CA3AF;margin-bottom:24px;">${s.subtitle}</div>
-          <div style="display:flex;gap:12px;background:#fff;padding:8px;border-radius:14px;align-items:center;">
-            <div style="flex:1;padding:10px 14px;font-size:${isVert ? 17 : 20}px;color:#111;font-weight:600;">${typed || `<span style="color:#9CA3AF">${s.placeholder}</span>`}</div>
-            <div style="background:${clicked ? '#1F1D20' : acc};color:#fff;padding:12px 24px;border-radius:10px;font-weight:700;font-size:17px;">${clicked ? s.button_clicked : s.button_idle}</div>
-          </div>
-          <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
-            ${(s.tags || []).map(c => `<span style="background:rgba(255,255,255,0.07);color:#D1D5DB;padding:6px 14px;border-radius:999px;font-size:14px;">${c}</span>`).join('')}
-          </div>
-        </div>
-        <div class="cursor" style="left:${curX}px;top:${curY}px;">${CURSOR_SVG}</div>
-      </div>`;
-    return;
-  }
-
-  // SHOT 6-9: Dynamic Project Cards (Images or Video Frames, f507 - f578)
-  const projs = cfg.projects || [];
-  if (f < 522) {
-    const p0 = projs[0] || {};
-    const t = easeOut((f - 507) / 5);
-    stage.innerHTML = `
-      <div class="dark-glow" style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;">
-        <div style="width:${isVert ? '640px' : '900px'};height:${isVert ? '460px' : '440px'};border-radius:22px;overflow:hidden;border:2px solid rgba(var(--accent-rgb),0.75);box-shadow:0 0 60px rgba(var(--accent-rgb),0.35);transform:scale(${lerp(0.92,1.03,t)});">
-          <img src="${getProjImg(0, f - 507)}" style="width:100%;height:100%;object-fit:cover;" />
-        </div>
-        <div style="font-size:${isVert ? 24 : 30}px;font-weight:800;color:#fff;text-align:center;">${p0.title || ''} <span style="color:${acc};">${p0.badge || ''}</span></div>
-      </div>`;
-    return;
-  }
-  if (f < 536) {
-    const p1 = projs[1] || projs[0] || {};
-    const t = easeOut((f - 522) / 5);
-    stage.innerHTML = `
-      <div class="cream-bg" style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;">
-        <div class="card-shadow" style="width:${isVert ? '640px' : '880px'};height:${isVert ? '460px' : '440px'};border-radius:22px;overflow:hidden;background:#111;border:2px solid ${acc};transform:translateY(${lerp(40,0,t)}px) scale(${lerp(0.95,1.02,t)});">
-          <img src="${getProjImg(1, f - 522)}" style="width:100%;height:100%;object-fit:cover;" />
-        </div>
-        <div style="font-size:${isVert ? 24 : 30}px;font-weight:800;color:#1F1D20;text-align:center;">${p1.title || ''} <span style="color:${acc};">${p1.badge || ''}</span></div>
-      </div>`;
-    return;
-  }
-  if (f < 558) {
-    const p2 = projs[2] || projs[0] || {};
-    const ts = cfg.trust_stats;
-    const t = easeOut((f - 536) / 6);
-    const push = lerp(1.0, 1.06, (f - 536) / 21);
-    stage.innerHTML = `
-      <div class="dark-glow" style="width:100%;height:100%;display:flex;flex-direction:${isVert ? 'column' : 'row'};align-items:center;justify-content:center;gap:28px;padding:24px ${isVert ? '30px' : '70px'};">
-        <div style="width:${isVert ? '640px' : '720px'};height:${isVert ? '440px' : '480px'};border-radius:22px;overflow:hidden;border:2px solid rgba(var(--accent-rgb),0.65);box-shadow:0 0 55px rgba(var(--accent-rgb),0.3);transform:scale(${lerp(0.92,1,t)*push}) perspective(900px) rotateY(${isVert ? 0 : 4}deg);">
-          <img src="${getProjImg(2, f - 536)}" style="width:100%;height:100%;object-fit:cover;" />
-        </div>
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <span style="background:rgba(var(--accent-rgb),0.22);border:1px solid ${acc};color:#fff;padding:10px 18px;border-radius:14px;font-weight:800;font-size:20px;">${ts.stat_1}</span>
-          <span style="background:rgba(255,255,255,0.08);color:#fff;padding:10px 18px;border-radius:14px;font-weight:700;font-size:18px;">${p2.title || ''}</span>
-          <span style="background:rgba(255,255,255,0.08);color:#fff;padding:10px 18px;border-radius:14px;font-weight:700;font-size:18px;">${ts.stat_2}</span>
-        </div>
-      </div>`;
-    return;
-  }
-  if (f < 579) {
-    const ts = cfg.trust_stats;
-    const slide = easeOut((f - 558) / 6);
-    const modal = f >= 567 ? easeOut((f - 567) / 5) : 0;
-    stage.innerHTML = `
-      <div class="cream-bg" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;padding:24px;">
-        <div class="card-shadow" style="width:${isVert ? '640px' : '940px'};height:${isVert ? '520px' : '500px'};border-radius:22px;overflow:hidden;background:#111;transform:translateY(${lerp(70,0,slide)}px);">
-          <img src="${getProjImg(3, f - 558)}" style="width:100%;height:100%;object-fit:cover;" />
-        </div>
-        ${f >= 567 ? `
-          <div class="card-shadow" style="position:absolute;bottom:${isVert ? '140px' : '48px'};left:${isVert ? '48px' : '90px'};background:#fff;border-radius:18px;padding:14px 20px;border:1.5px solid ${acc};display:flex;align-items:center;gap:14px;transform:scale(${lerp(0.85,1,modal)});opacity:${modal};">
-            ${(A.avatar || A.profile) ? `<img src="${A.avatar || A.profile}" style="width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:top;" />` : ''}
-            <div>
-              <div style="font-size:17px;font-weight:800;color:#1F1D20;">${ts.modal_title}</div>
-              <div style="font-size:14px;color:${acc};font-weight:700;">${ts.modal_subtitle}</div>
-            </div>
-          </div>` : ""}
-      </div>`;
-    return;
-  }
-
-  // SHOT 10: Isolated Service / Profile Card (f579 - f616)
-  if (f < 617) {
-    const ts = cfg.trust_stats;
-    const isRtl = cfg.language !== "en";
-    const clicked = f >= 607;
-    const curX = lerp(W*0.65, isRtl ? W*0.58 : W*0.40, easeOut((f - 585) / 18));
-    const curY = lerp(H*0.72, H*0.74, easeOut((f - 585) / 18));
-    const topImg = isStyle1 ? (getProjImg(0, 0) || A.profile) : (A.profile || getProjImg(0, 0));
-    stage.innerHTML = `
-      <div class="cream-bg" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;padding:24px;">
-        <div class="card-shadow" style="width:${isVert ? '580px' : '560px'};background:#fff;border-radius:24px;padding:30px;">
-          ${topImg ? `<div style="border-radius:14px;overflow:hidden;border:1px solid #eee;margin-bottom:18px;height:170px;"><img src="${topImg}" style="width:100%;height:100%;object-fit:cover;object-position:top;" /></div>` : ''}
-          <div class="ltr" style="font-size:12px;font-weight:800;color:${acc};letter-spacing:1.2px;">${ts.card_kicker}</div>
-          <div class="ltr" style="font-size:25px;font-weight:800;color:#1F1D20;margin:4px 0 8px;">${ts.card_title}</div>
-          <div style="font-size:16px;color:#4B5563;margin-bottom:20px;">${ts.card_desc}</div>
-          <div style="display:flex;gap:12px;">
-            <div style="flex:1;background:${clicked ? '#1F1D20' : acc};color:#fff;text-align:center;padding:12px;border-radius:12px;font-weight:700;">${ts.card_btn_primary}</div>
-            <div style="flex:1;background:#F3F4F6;color:#1F1D20;text-align:center;padding:12px;border-radius:12px;font-weight:700;">${ts.card_btn_secondary}</div>
-          </div>
-        </div>
-        <div class="cursor" style="left:${curX}px;top:${curY}px;">${CURSOR_SVG}</div>
-      </div>`;
-    return;
-  }
-
-  // SHOT 11: Kinetic Pain Headline (f617 - f631)
-  if (f < 632) {
-    const ts = cfg.trust_stats;
-    const words = ts.pain_words || [];
-    const hi = ts.pain_highlight_index ?? 2;
-    const count = Math.min(words.length, Math.floor((f - 617) / 2.2) + 1);
-    stage.innerHTML = `
-      <div class="cream-bg" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0 40px;text-align:center;">
-        <div style="font-size:${isVert ? 48 : 62}px;font-weight:900;color:#1F1D20;">
-          ${words.slice(0, count).map((w, i) => i === hi ? `<span style="color:${acc};">${w}</span>` : w).join(" ")}
-        </div>
-      </div>`;
-    return;
-  }
-
-  // SHOT 12: Animated Counter Ring 4% -> 100% (f632 - f653)
-  if (f < 654) {
-    const ts = cfg.trust_stats;
-    const p = easeOut((f - 632) / 12);
-    const pct = Math.round(lerp(4, 100, p));
-    const circ = 2 * Math.PI * 70;
-    const showBig = f >= 645;
-    stage.innerHTML = `
-      <div class="cream-bg" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;">
-        ${showBig ? `<div style="position:absolute;font-size:${isVert ? 110 : 150}px;font-weight:900;color:rgba(var(--accent-rgb),0.14);letter-spacing:-2px;">${ts.counter_bg_word}</div>` : ""}
-        <div class="card-shadow" style="width:260px;height:260px;background:#fff;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:2;">
-          <div style="font-size:16px;font-weight:700;color:#6B7280;margin-bottom:8px;">${ts.counter_label}</div>
-          <svg width="160" height="160" viewBox="0 0 160 160">
-            <circle cx="80" cy="80" r="70" fill="none" stroke="#F3E8EA" stroke-width="12"/>
-            <circle cx="80" cy="80" r="70" fill="none" stroke="${acc}" stroke-width="12" stroke-dasharray="${circ}" stroke-dashoffset="${circ * (1 - pct/100)}" stroke-linecap="round" transform="rotate(-90 80 80)"/>
-            <text x="80" y="90" text-anchor="middle" font-size="34" font-weight="900" fill="#1F1D20">${pct}%</text>
+  <div id="s08-layer" class="layer" style="background:var(--dark-bg); display:none; z-index:60;">
+    <div id="outro-name"></div>
+    <div id="outro-badge" style="opacity:0;">
+      <img id="outro-custom-logo" alt="Brand Logo" />
+      <div id="outro-default-badge" style="display:flex; align-items:center; gap:14px;">
+        <div class="badge-icon-box">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <path d="M18 4L21.5 14.5L32 18L21.5 21.5L18 32L14.5 21.5L4 18L14.5 14.5L18 4Z" fill="var(--accent)"/>
+            <circle cx="18" cy="18" r="3.5" fill="#FFFFFF"/>
           </svg>
         </div>
-      </div>`;
-    return;
-  }
-
-  // SHOT 13: Trust Claim (f654 - f681)
-  if (f < 682) {
-    const ts = cfg.trust_stats;
-    const words = ts.claim_words || [];
-    const fromIdx = ts.claim_highlight_from ?? 5;
-    const count = Math.min(words.length, Math.floor((f - 654) / 2.5) + 1);
-    stage.innerHTML = `
-      <div class="cream-bg" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 ${isVert ? 40 : 80}px;">
-        <div style="font-size:${isVert ? 38 : 50}px;font-weight:800;color:#1F1D20;line-height:1.45;">
-          ${words.slice(0, count).map((w, i) => i >= fromIdx ? `<span style="color:${acc};">${w}</span>` : w).join(" ")}
+        <div class="badge-text">
+          <span id="badge-title" class="badge-title"></span>
+          <span id="badge-sub" class="badge-sub"></span>
         </div>
-      </div>`;
-    return;
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const prog = (f, a, b) => clamp((f - a) / (b - a), 0, 1);
+const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+const easeInCubic = t => t * t * t;
+const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const easeOutBack = t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const hexToRgb = hex => {
+  const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [16, 11, 13];
+};
+const mixColor = (c1, c2, t) => `rgb(${Math.round(lerp(c1[0],c2[0],t))},${Math.round(lerp(c1[1],c2[1],t))},${Math.round(lerp(c1[2],c2[2],t))})`;
+
+const ICONS = {
+  sparkle: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>`,
+  code: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>`,
+  play: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>`,
+  rec: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></svg>`,
+  briefcase: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`,
+  bolt: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+  globe: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+  pen: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>`,
+  chart: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`
+};
+
+const $ = id => document.getElementById(id);
+let CFG = null;
+let INK_RGB = [16, 11, 13];
+
+window.__SCENE_READY__ = (async () => {
+  const res = await fetch('../config.json');
+  CFG = await res.json();
+
+  // Apply direction & palette
+  document.documentElement.dir = CFG.dir || 'rtl';
+  document.documentElement.lang = (CFG.dir === 'ltr') ? 'en' : 'ar';
+  const pal = CFG.palette || {};
+  const root = document.documentElement.style;
+  if (pal.dark_bg) root.setProperty('--dark-bg', pal.dark_bg);
+  if (pal.cream_bg) root.setProperty('--cream-bg', pal.cream_bg);
+  if (pal.ink) { root.setProperty('--ink', pal.ink); INK_RGB = hexToRgb(pal.ink); }
+  if (pal.highlight_box) root.setProperty('--highlight-box', pal.highlight_box);
+  if (pal.tag_text) root.setProperty('--tag-text', pal.tag_text);
+  if (CFG.outro_badge?.accent_color) root.setProperty('--accent', CFG.outro_badge.accent_color);
+
+  // Bind static text & images
+  $('s01-text').textContent = CFG.greeting;
+  $('s03-ana').textContent = CFG.iam_word;
+  $('s05-word').textContent = CFG.anchor_title;
+  $('s06-anchor-text').textContent = CFG.anchor_title;
+  $('morph-name').textContent = CFG.display_name_kashida;
+  $('outro-name').textContent = CFG.display_name_kashida;
+
+  $('sil-img').src = '../' + (CFG.assets?.silhouette_path || 'assets/silhouette.png');
+  $('portrait-img').src = '../' + (CFG.assets?.portrait_path || 'assets/portrait_hd.jpg');
+  if (CFG.portrait_object_position) $('portrait-img').style.objectPosition = CFG.portrait_object_position;
+
+  (CFG.portrait_tags || []).slice(0, 4).forEach((t, i) => {
+    $('tag-' + (i + 1)).innerHTML = t;
+  });
+
+  // Outro badge or custom logo
+  const ob = CFG.outro_badge || {};
+  if (ob.logo_path) {
+    $('outro-default-badge').style.display = 'none';
+    const lg = $('outro-custom-logo');
+    lg.src = '../' + ob.logo_path;
+    lg.style.display = 'block';
+  } else {
+    $('badge-title').innerHTML = `${ob.title_before_accent || ''}<span style="color:var(--accent);">${ob.title_accent_char || ''}</span>${ob.title_after_accent || ''}`;
+    $('badge-sub').textContent = ob.subtitle || '';
   }
 
-  // SHOT 14: Dynamic 3D Showcase (code | timeline | camera_exif | render_3d) (f682 - f741)
-  if (f < 742) {
-    const sc = cfg.showcase || {};
-    const mode = sc.mode || "code";
-    const hw = sc.highlight_word || "";
-    const zt = easeInOut((f - 696) / 45);
-    const z = lerp(isVert ? 0.85 : 0.95, isVert ? 1.55 : 2.15, zt);
-    const tx = lerp(0, isVert ? 30 : 120, zt);
-    const ty = lerp(0, 10, zt);
-    const rotY = lerp(-8, -13, zt);
-    const rotX = lerp(5, 7, zt);
-    const hlOn = f >= 708;
+  await document.fonts.ready;
+  const imgs = Array.from(document.images).filter(i => i.src);
+  await Promise.all(imgs.map(im => im.complete ? Promise.resolve() : new Promise(r => { im.onload = r; im.onerror = r; })));
+  return { dir: CFG.dir, fonts: document.fonts.size, imgs: imgs.map(i => [i.id, i.naturalWidth, i.naturalHeight]) };
+})();
 
-    let inner = "";
-    if (mode === "code") {
-      const lines = sc.code_lines || [];
-      const vis = Math.min(lines.length, Math.floor(lerp(1, lines.length + 0.99, (f - 682) / 18)));
-      const formatted = lines.slice(0, vis).map(line => {
-        let safe = escHtml(line);
-        if (hw && safe.includes(escHtml(hw))) {
-          safe = safe.replace(escHtml(hw), `<span class="${hlOn ? 'hl-target' : ''}" style="color:#93C5FD;font-weight:700;">${escHtml(hw)}</span>`);
-        }
-        return safe;
-      }).join("\n");
-      inner = `<pre class="mono" style="font-size:${isVert ? 16 : 20}px;line-height:1.62;color:#E5E7EB;text-shadow:0 2px 16px rgba(0,0,0,0.9);">${formatted}<span style="color:${acc};">${f < 704 ? '|' : ''}</span></pre>`;
-    } else if (mode === "timeline") {
-      const tracks = sc.timeline_tracks || [];
-      const playX = lerp(8, 92, clamp((f - 682) / 55));
-      inner = `
-        <div class="ltr" style="width:${isVert ? '540px' : '740px'};background:#121116;border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:24px;position:relative;">
-          <div style="font-size:13px;color:#9CA3AF;margin-bottom:14px;font-weight:700;">TIMELINE · 30.00 FPS · COLOR + MOTION</div>
-          <div style="position:relative;display:flex;flex-direction:column;gap:12px;">
-            ${tracks.map(tr => `
-              <div style="display:flex;align-items:center;gap:10px;">
-                <div style="width:120px;font-size:12px;color:#D1D5DB;font-weight:700;">${escHtml(tr.name)}</div>
-                <div style="flex:1;display:flex;gap:8px;">
-                  ${(tr.clips || []).map(c => `<div style="flex:1;background:${tr.color};padding:10px 12px;border-radius:8px;font-size:12px;font-weight:700;color:#fff;" class="${(hlOn && hw && c.includes(hw)) ? 'hl-target' : ''}">${escHtml(c)}</div>`).join('')}
-                </div>
-              </div>`).join('')}
-            <div style="position:absolute;top:-6px;bottom:-6px;left:${playX}%;width:2px;background:${acc};box-shadow:0 0 12px ${acc};"></div>
-          </div>
-        </div>`;
-    } else {
-      const specs = mode === "camera_exif" ? (sc.camera_specs || {}) : (sc.render_3d_specs || {});
-      const entries = Object.entries(specs);
-      const vis = Math.min(entries.length, Math.floor(lerp(1, entries.length + 0.99, (f - 682) / 16)));
-      inner = `
-        <div class="mono" style="width:${isVert ? '520px' : '680px'};background:rgba(16,15,20,0.9);border:1px solid rgba(255,255,255,0.14);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px;">
-          ${entries.slice(0, vis).map(([k, v]) => `
-            <div style="display:flex;justify-content:space-between;font-size:${isVert ? 16 : 20}px;">
-              <span style="color:#9CA3AF;text-transform:uppercase;">${escHtml(k)}</span>
-              <span class="${(hlOn && hw && String(v).includes(hw)) ? 'hl-target' : ''}" style="color:#fff;font-weight:700;">${escHtml(v)}</span>
-            </div>`).join('')}
-        </div>`;
+window.renderFrame = function(f) {
+  if (!CFG) return;
+  ['s01-layer','s02-layer','s03-layer','s05-layer','s06-layer','s07-layer','morph-name','dip-black','s08-layer']
+    .forEach(id => { $(id).style.display = 'none'; });
+
+  if (f <= 17) {
+    $('s01-layer').style.display = 'block';
+    const el = $('s01-text');
+    if (f < 5) { el.style.opacity = 0; }
+    else {
+      const t = easeOutCubic(prog(f, 5, 9));
+      el.style.opacity = t;
+      el.style.filter = `blur(${lerp(16, 0, t).toFixed(2)}px)`;
+      el.style.transform = `translate(-50%, -50%) scale(${lerp(0.95, 1, t).toFixed(4)})`;
     }
-
-    stage.innerHTML = `
-      <div style="width:100%;height:100%;background:#050406;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;">
-        <div style="position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle, rgba(var(--accent-rgb),0.42) 0%, rgba(var(--accent-rgb),0.12) 45%, transparent 70%);left:38%;top:35%;filter:blur(18px);"></div>
-        <div style="transform:perspective(1100px) translate(${tx}px, ${ty}px) scale(${z}) rotateY(${rotY}deg) rotateX(${rotX}deg) rotateZ(-1.5deg);transform-origin:center center;">
-          ${inner}
-        </div>
-      </div>`;
     return;
   }
 
-  // SHOT 15 & 16: Creator Silhouette / Brand Emblem (f742 - f807)
-  if (f < 808) {
-    const cr = cfg.creator;
-    const isIm = f < 749;
-    const silT = easeOut((f - 742) / 14);
-    const silY = lerp(isVert ? 680 : 580, 0, silT);
-    const silScale = lerp(0.96, 1.0, silT);
-    const name = cr.name || "";
-    let topText = "";
-    let bgCol = "#FFFFFF";
-    if (!isIm) {
-      if (f < 780) {
-        const len = Math.max(1, Math.floor(lerp(1, name.length, (f - 749) / 22)));
-        topText = escHtml(name.slice(0, len)) + `<span style="color:${acc};">|</span>`;
-      } else if (f < 788) {
-        const len = Math.max(0, Math.floor(lerp(name.length, 0, (f - 780) / 7)));
-        topText = escHtml(name.slice(0, len)) + `<span style="color:${acc};">|</span>`;
+  if (f <= 38) {
+    $('s02-layer').style.display = 'block';
+    const txt = $('s02-text'), cur = $('s02-cursor'), hand = $('s02-hand');
+    if (f <= 25) {
+      txt.textContent = CFG.greeting;
+      txt.className = 'hello-text highlight-box';
+      cur.style.display = 'none'; hand.style.display = 'none';
+    } else if (f <= 27) {
+      txt.className = 'hello-text';
+      txt.textContent = f === 26 ? CFG.greeting : CFG.greeting_kashida;
+      cur.style.display = 'inline-block'; hand.style.display = 'none';
+    } else {
+      txt.className = 'hello-text';
+      txt.textContent = CFG.greeting_kashida;
+      cur.style.display = 'none'; hand.style.display = 'inline-flex';
+      const th = easeOutBack(prog(f, 28, 32));
+      hand.style.opacity = prog(f, 28, 30);
+      hand.style.transform = `scale(${lerp(0.5, 1, th).toFixed(4)}) rotate(${lerp(-18, 0, th).toFixed(2)}deg)`;
+    }
+    return;
+  }
+
+  if (f <= 145) {
+    $('s03-layer').style.display = 'block';
+    const sil = $('sil-img'), ana = $('s03-ana'), tw = $('s04-type');
+    const w1 = $('s04-w1'), w2 = $('s04-w2'), cur = $('s04-cur');
+    const dotWrap = $('s04-dot-wrap'), ring = $('s04-ring');
+
+    let silWidth = 1480, silTy = 0, silBlur = 0;
+    if (f >= 64 && f <= 70) {
+      silWidth = lerp(1480, 860, easeOutCubic(prog(f, 64, 70)));
+      silBlur = Math.sin(prog(f, 64, 70) * Math.PI) * 12;
+    } else if (f > 70 && f < 136) {
+      silWidth = 860;
+    } else if (f >= 136) {
+      silWidth = 860;
+      silTy = lerp(0, 760, easeInCubic(prog(f, 136, 145)));
+    }
+    sil.style.width = `${silWidth.toFixed(1)}px`;
+    sil.style.transform = `translate(-50%, ${silTy.toFixed(1)}px)`;
+    sil.style.filter = silBlur > 0.2 ? `blur(${silBlur.toFixed(2)}px)` : 'none';
+
+    if (f >= 41 && f <= 60) {
+      ana.style.display = 'flex';
+      let op = 1, bl = 0;
+      if (f <= 45) { const t = easeOutCubic(prog(f, 41, 45)); op = t; bl = lerp(12, 0, t); }
+      else if (f >= 55) { const t = easeInCubic(prog(f, 55, 60)); op = 1 - t; bl = lerp(0, 12, t); }
+      ana.style.opacity = op;
+      ana.style.filter = bl > 0.2 ? `blur(${bl.toFixed(2)}px)` : 'none';
+    } else ana.style.display = 'none';
+
+    if (f >= 67 && f <= 135) {
+      tw.style.display = 'flex'; tw.style.opacity = 1; tw.style.filter = 'none';
+      w1.style.filter = 'none'; w1.style.opacity = 1;
+      w2.style.filter = 'none'; w2.style.opacity = 1;
+      cur.style.display = 'none';
+
+      if (f <= 73) {
+        w1.textContent = CFG.first_name; w2.textContent = '';
+        const t = easeOutCubic(prog(f, 67, 70));
+        w1.style.opacity = t; w1.style.filter = `blur(${lerp(10, 0, t).toFixed(2)}px)`;
+      } else if (f <= 97) {
+        w1.innerHTML = CFG.first_name + '&nbsp;';
+        w2.textContent = CFG.last_name;
+        const t = easeOutCubic(prog(f, 74, 77));
+        w2.style.opacity = t; w2.style.filter = `blur(${lerp(12, 0, t).toFixed(2)}px)`;
+        cur.style.display = 'inline-block';
+      } else if (f <= 105) {
+        w1.textContent = ''; w2.textContent = CFG.last_name; cur.style.display = 'inline-block';
+      } else if (f <= 109) {
+        w1.textContent = ''; w2.textContent = '';
+      } else if (f <= 133) {
+        w1.textContent = CFG.with_you_word; w2.textContent = '';
+        const t = easeOutCubic(prog(f, 110, 113));
+        w1.style.opacity = t; w1.style.filter = `blur(${lerp(10, 0, t).toFixed(2)}px)`;
+        cur.style.display = f <= 121 ? 'inline-block' : 'none';
       } else {
-        topText = `${escHtml(cr.next_line_1)} <span style="color:${acc};">${escHtml(cr.next_line_2)}</span>`;
-        if (f >= 795) {
-          const g = Math.round(lerp(255, 165, (f - 795) / 12));
-          bgCol = `rgb(${g},${g},${g})`;
-        }
+        w1.textContent = CFG.with_you_word; w2.textContent = '';
+        const tc = prog(f, 133, 135);
+        tw.style.opacity = 1 - tc;
+        tw.style.filter = `blur(${lerp(0, 16, tc).toFixed(2)}px)`;
+        tw.style.transform = `translate(-50%, -50%) scale(${lerp(1, 0.25, tc).toFixed(4)})`;
+      }
+      if (f <= 133) tw.style.transform = 'translate(-50%, -50%) scale(1)';
+    } else tw.style.display = 'none';
+
+    if (f >= 134) {
+      dotWrap.style.display = 'flex';
+      const td = easeOutCubic(prog(f, 134, 137));
+      const tr = easeOutCubic(prog(f, 137, 141));
+      const ty = easeInOutCubic(prog(f, 136, 145));
+      dotWrap.style.top = `${lerp(42.5, 49.0, ty).toFixed(2)}%`;
+      dotWrap.style.opacity = td;
+      dotWrap.style.filter = `blur(${lerp(8, 0, td).toFixed(2)}px)`;
+      ring.setAttribute('opacity', tr.toFixed(3));
+      ring.setAttribute('r', lerp(14, 24, tr).toFixed(2));
+    } else dotWrap.style.display = 'none';
+    return;
+  }
+
+  if (f <= 194) {
+    $('s05-layer').style.display = 'block';
+    const pill = $('eye-pill'), pupil = $('eye-pupil'), rings = $('eye-rings');
+    const orbitDot = $('orbit-dot'), word = $('s05-word'), hairline = $('s05-hairline');
+
+    const tOpen = easeOutCubic(prog(f, 146, 154));
+    let pw = 830, ph = lerp(42, 400, tOpen), rad = 9999, pupilTx = 0, ringsOp = 1;
+    const angle = -0.35 + (f - 146) * 0.048;
+    orbitDot.setAttribute('cx', (420 + 196 * Math.cos(angle)).toFixed(2));
+    orbitDot.setAttribute('cy', (210 + 196 * Math.sin(angle)).toFixed(2));
+
+    if (f >= 184) {
+      const tz = easeInCubic(prog(f, 184, 195));
+      pw = lerp(830, 1500, tz); ph = lerp(400, 2100, tz);
+      rad = lerp(200, 0, Math.pow(tz, 0.7));
+      pupilTx = lerp(0, -760, easeInCubic(prog(f, 184, 193)));
+      ringsOp = 1 - prog(f, 187, 192);
+      hairline.style.opacity = ringsOp;
+    } else hairline.style.opacity = 1;
+
+    pill.style.width = `${pw.toFixed(1)}px`;
+    pill.style.height = `${ph.toFixed(1)}px`;
+    pill.style.borderRadius = `${rad.toFixed(1)}px`;
+    pupil.style.transform = `translateX(${pupilTx.toFixed(1)}px)`;
+    rings.style.opacity = ringsOp;
+
+    if (f >= 166) {
+      word.style.display = 'flex';
+      const tin = easeOutCubic(prog(f, 166, 169));
+      word.style.opacity = tin;
+      word.style.filter = tin < 1 ? `blur(${lerp(10, 0, tin).toFixed(2)}px)` : 'none';
+      word.style.color = mixColor([255,255,255], INK_RGB, prog(f, 186, 190));
+      word.style.fontSize = `${lerp(70, 56, prog(f, 186, 194)).toFixed(1)}px`;
+    } else word.style.display = 'none';
+    return;
+  }
+
+  if (f <= 314) {
+    $('s06-layer').style.display = 'block';
+    const line = $('s06-line'), anchor = $('s06-anchor'), wave = $('s06-wave');
+    const spec = $('s06-spec'), icon = $('s06-icon'), seed = $('s06-seed');
+    const roles = CFG.roles || [];
+
+    line.style.display = 'flex'; line.style.opacity = 1; line.style.filter = 'none';
+    spec.style.opacity = 1; spec.style.filter = 'none';
+    icon.style.display = 'none'; wave.style.display = 'none'; seed.style.display = 'none';
+
+    const showRole = (idx, fStart, fEnd, iconDelay, fullFadeOut) => {
+      const r = roles[idx] || { use_anchor: true, html: '', icon: 'sparkle' };
+      anchor.style.display = r.use_anchor ? 'inline-block' : 'none';
+      if (r.use_anchor && f >= 211) {
+        wave.style.display = 'block';
+        wave.style.opacity = idx === 0 ? prog(f, 211, 214) : 1;
+      }
+      spec.innerHTML = r.html;
+      const tin = easeOutCubic(prog(f, fStart, fStart + 4));
+      const tout = prog(f, fEnd - 3, fEnd);
+      if (r.use_anchor && !fullFadeOut) {
+        spec.style.opacity = tin * (1 - tout);
+        spec.style.filter = `blur(${(lerp(12, 0, tin) + lerp(0, 12, tout)).toFixed(2)}px)`;
+      } else if (r.use_anchor && fullFadeOut) {
+        spec.style.opacity = tin;
+        spec.style.filter = `blur(${lerp(12, 0, tin).toFixed(2)}px)`;
+        line.style.opacity = 1 - tout;
+        line.style.filter = tout > 0 ? `blur(${lerp(0, 14, tout).toFixed(2)}px)` : 'none';
+      } else {
+        line.style.opacity = tin * (1 - tout);
+        line.style.filter = `blur(${(lerp(14, 0, tin) + lerp(0, 14, tout)).toFixed(2)}px)`;
+      }
+      if (f >= fStart + iconDelay && ICONS[r.icon]) {
+        icon.style.display = 'inline-flex';
+        icon.innerHTML = ICONS[r.icon];
+        const ti = easeOutBack(prog(f, fStart + iconDelay, fStart + iconDelay + 4));
+        icon.style.opacity = prog(f, fStart + iconDelay, fStart + iconDelay + 2) * (fullFadeOut ? 1 : (1 - tout));
+        icon.style.transform = `scale(${lerp(0.4, 1, ti).toFixed(3)})`;
+      }
+    };
+
+    if (f <= 202) {
+      anchor.style.display = 'inline-block'; spec.innerHTML = '';
+    } else if (f <= 235) { showRole(0, 203, 235, 11, false); }
+    else if (f <= 258) { showRole(1, 236, 258, 8, false); }
+    else if (f <= 277) { showRole(2, 259, 277, 6, true); }
+    else if (f <= 296) { showRole(3, 278, 296, 7, true); }
+    else {
+      line.style.display = 'none';
+      const mn = $('morph-name');
+      mn.style.display = 'flex';
+      const tin = easeOutCubic(prog(f, 297, 300));
+      mn.style.opacity = tin;
+      mn.style.filter = tin < 1 ? `blur(${lerp(10, 0, tin).toFixed(2)}px)` : 'none';
+      const tm = easeOutCubic(prog(f, 311, 318));
+      mn.style.top = `${lerp(50.5, 72.2, tm).toFixed(2)}%`;
+      mn.style.fontSize = `${lerp(56, 96, tm).toFixed(1)}px`;
+      mn.style.color = mixColor(INK_RGB, [255,255,255], prog(f, 312, 316));
+
+      if (f >= 303 && f <= 308) { seed.style.display = 'flex'; seed.style.opacity = prog(f, 303, 305); }
+      if (f >= 309) {
+        const s07 = $('s07-layer');
+        s07.style.display = 'block';
+        s07.style.clipPath = `circle(${lerp(8, 1320, easeInOutCubic(prog(f, 309, 318))).toFixed(1)}px at 50% 46.2%)`;
       }
     }
-    stage.innerHTML = `
-      <div style="width:100%;height:100%;background:${bgCol};display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;overflow:hidden;">
-        ${!isIm ? `<div style="position:absolute;top:${isVert ? 190 : 48}px;font-size:${isVert ? 46 : 54}px;font-weight:900;color:#1F1D20;text-align:center;padding:0 24px;z-index:2;">${topText}</div>` : ""}
-        <div style="position:relative;width:${isVert ? 640 : 680}px;height:${isVert ? 640 : 540}px;display:flex;align-items:flex-end;justify-content:center;transform:translateY(${silY}px) scale(${silScale});transform-origin:bottom center;">
-          ${A.silhouette ? `<img src="${A.silhouette}" style="width:100%;height:100%;object-fit:contain;object-position:bottom;" />` : `<div style="width:220px;height:220px;border-radius:40px;background:#111;margin-bottom:60px;"></div>`}
-          ${isIm ? `<div style="position:absolute;top:${isVert ? 240 : 210}px;left:0;right:0;text-align:center;font-size:48px;font-weight:900;color:${acc};">${cr.im_word}</div>` : ""}
-        </div>
-      </div>`;
     return;
   }
 
-  // SHOT 17: Dynamic Endcard (Style 1 Brand vs Style 2 Personal CTA, f808 - f845)
-  const ec = cfg.endcard;
-  const settle = easeOut((f - 808) / 8);
-  const txtFade = easeOut((f - 814) / 10);
-  const btnPop = easeOut((f - 826) / 8);
-  const badgeImg = isStyle1 ? (A.logo || A.avatar) : (A.avatar || A.logo);
-  stage.innerHTML = `
-    <div class="dark-glow" style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:24px;">
-      ${badgeImg ? `
-        <div style="width:116px;height:116px;border-radius:${isStyle1 ? '26px' : '50%'};overflow:hidden;border:3px solid ${acc};box-shadow:0 0 40px rgba(var(--accent-rgb),0.5);transform:scale(${lerp(2.2,1,settle)});background:#111;">
-          <img src="${badgeImg}" style="width:100%;height:100%;object-fit:${isStyle1 ? 'contain' : 'cover'};object-position:top;" />
-        </div>` : `
-        <div style="width:116px;height:116px;border-radius:28px;background:${acc};display:flex;align-items:center;justify-content:center;font-size:48px;color:#fff;font-weight:900;transform:scale(${lerp(2.2,1,settle)});">✦</div>`}
-      <div style="opacity:${txtFade};">
-        <div class="ltr" style="font-size:${isVert ? 38 : 46}px;font-weight:900;color:#fff;">${escHtml(ec.title)}</div>
-        <div class="ltr" style="font-size:20px;color:#D1D5DB;margin-top:4px;">${escHtml(ec.subtitle)}</div>
-      </div>
-      <div style="opacity:${btnPop};transform:scale(${lerp(0.85,1,btnPop)});background:${acc};color:#fff;padding:14px 34px;border-radius:999px;font-size:22px;font-weight:800;box-shadow:0 10px 30px rgba(var(--accent-rgb),0.45);">
-        ${ec.cta_text}
-      </div>
-      <div class="ltr" style="opacity:${btnPop};font-size:14px;color:#9CA3AF;">${escHtml(ec.url)}</div>
-    </div>`;
+  if (f <= 357) {
+    if (f <= 317) { $('s06-layer').style.display = 'block'; $('s06-line').style.display = 'none'; $('s06-seed').style.display = 'none'; }
+    const s07 = $('s07-layer');
+    s07.style.display = 'block';
+    s07.style.clipPath = f <= 318 ? `circle(${lerp(8, 1320, easeInOutCubic(prog(f, 309, 318))).toFixed(1)}px at 50% 46.2%)` : 'none';
+
+    const mn = $('morph-name');
+    mn.style.display = 'flex';
+    const tm = easeOutCubic(prog(f, 311, 318));
+    mn.style.top = `${lerp(50.5, 72.2, tm).toFixed(2)}%`;
+    mn.style.fontSize = `${lerp(56, 96, tm).toFixed(1)}px`;
+    mn.style.color = mixColor(INK_RGB, [255,255,255], prog(f, 312, 316));
+    mn.style.opacity = 1; mn.style.filter = 'none';
+
+    $('tag-1').style.opacity = easeOutCubic(prog(f, 323, 326));
+    $('tag-2').style.opacity = easeOutCubic(prog(f, 329, 332));
+    $('tag-3').style.opacity = easeOutCubic(prog(f, 337, 340));
+    $('tag-4').style.opacity = easeOutCubic(prog(f, 345, 348));
+
+    if (f >= 354) { const dip = $('dip-black'); dip.style.display = 'block'; dip.style.opacity = easeInOutCubic(prog(f, 354, 358)); }
+    return;
+  }
+
+  $('s08-layer').style.display = 'block';
+  const oname = $('outro-name'), obadge = $('outro-badge');
+  if (f < 361) {
+    oname.style.opacity = 0; obadge.style.opacity = 0;
+  } else {
+    oname.style.opacity = 1;
+    const tw = easeInOutCubic(prog(f, 361, 377));
+    if (tw >= 1) { oname.style.webkitMaskImage = 'none'; oname.style.maskImage = 'none'; }
+    else {
+      const p = lerp(-15, 115, tw);
+      const dir = (CFG.dir === 'ltr') ? 'to right' : 'to left';
+      const mask = `linear-gradient(${dir}, rgba(0,0,0,1) ${Math.max(0, p - 16).toFixed(1)}%, rgba(0,0,0,0) ${Math.min(100, p + 12).toFixed(1)}%)`;
+      oname.style.webkitMaskImage = mask; oname.style.maskImage = mask;
+    }
+    const tb = easeOutCubic(prog(f, 385, 391));
+    obadge.style.opacity = tb;
+    obadge.style.transform = `translate(-50%, -50%) translateY(${lerp(12, 0, tb).toFixed(1)}px)`;
+  }
 };
 </script>
 </body>

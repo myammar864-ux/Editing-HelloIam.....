@@ -1,0 +1,61 @@
+{
+  "dir": "rtl",
+  "greeting": "مرحباً",
+  "greeting_kashida": "مرحبـــــاً",
+  "iam_word": "أنا",
+  "first_name": "عمار",
+  "last_name": "ياسر",
+  "with_you_word": "معك",
+  "display_name_kashida": "عمــــار ياســــر",
+  "anchor_title": "مهندس",
+  "roles": [
+    {
+      "use_anchor": true,
+      "html": "أتمتة الذكاء الاصطناعــــي",
+      "icon": "sparkle"
+    },
+    {
+      "use_anchor": true,
+      "html": "حلول <span class=\"latin\">AI Agents</span>",
+      "icon": "code"
+    },
+    {
+      "use_anchor": true,
+      "html": "أنظمة ذكية للأعمــــال",
+      "icon": "play"
+    },
+    {
+      "use_anchor": false,
+      "html": "صانع شروحات ومشاريع <span class=\"latin\">AI</span>",
+      "icon": "rec"
+    }
+  ],
+  "portrait_tags": [
+    "أتمتة <span class=\"latin\">AI</span>",
+    "<span class=\"latin\">AI Agents</span>",
+    "أنظمة ذكية",
+    "شروحات ومشاريع"
+  ],
+  "outro_badge": {
+    "logo_path": "",
+    "title_before_accent": "AI Automat",
+    "title_accent_char": "i",
+    "title_after_accent": "on",
+    "subtitle": "Smart Systems & Agents",
+    "accent_color": "#E05A36"
+  },
+  "palette": {
+    "dark_bg": "#0F090E",
+    "cream_bg": "#EFEBE1",
+    "ink": "#100B0D",
+    "highlight_box": "#C4C0B8",
+    "tag_text": "#DCD7D3"
+  },
+  "assets": {
+    "portrait_path": "assets/portrait_hd.jpg",
+    "silhouette_path": "assets/silhouette.png",
+    "audio_path": "assets/default_audio.wav"
+  },
+  "portrait_object_position": "center 22%",
+  "output_filename": "output/final_intro_1080p.mp4"
+}
